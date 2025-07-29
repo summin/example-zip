@@ -1,0 +1,81 @@
+version: '3.8'
+
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: .container/Dockerfile
+      target: base
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - app-data-var:/var/www/html/var
+    networks:
+      - data-hub-network
+    depends_on:
+      db:
+        condition: service_healthy
+
+  scheduler:
+    build:
+      context: .
+      dockerfile: .container/Dockerfile
+      target: scheduler
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+      - ./.container/supervisor.conf:/etc/supervisor/conf.d/data-hub-scheduler.conf
+      - scheduler-data-var:/var/www/html/var
+    networks:
+      - data-hub-network
+    depends_on:
+      - db
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./.container/nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - data-hub-network
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    env_file:
+        - .env
+    healthcheck:
+        test: mysql -u "$$DB_USERNAME" -p"$$DB_PASSWORD" -D "$$DB_DATABASE" -e "SHOW TABLES;"
+        interval: 2s
+        timeout: 2s
+        retries: 10
+    environment:
+        MYSQL_DATABASE: ${DB_DATABASE}
+        MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+        MYSQL_PASSWORD: ${DB_PASSWORD}
+        MYSQL_USER: ${DB_USERNAME}
+    volumes:
+      - mysql1-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - data-hub-network
+
+networks:
+  data-hub-network:
+    driver: bridge
+
+volumes:
+  mysql1-data:
+    driver: local
+  app-data-var:
+      driver: local
+  scheduler-data-var:
+      driver: local
