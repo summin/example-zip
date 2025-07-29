@@ -12,7 +12,7 @@ class ProductInfo extends AbstractEntityIdentity
 {
     #[ORM\ManyToOne(
         targetEntity: Product::class,
-        inversedBy: 'product_info'
+        inversedBy: 'productInfos'
     )]
     #[ORM\JoinColumn(name: 'product_id', referencedColumnName: 'id')]
     private Product $product;

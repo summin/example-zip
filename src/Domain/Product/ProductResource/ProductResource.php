@@ -15,7 +15,7 @@ class ProductResource extends AbstractEntityIdentity
 {
     #[ORM\ManyToOne(
         targetEntity: Product::class,
-        inversedBy: 'product_resource'
+        inversedBy: 'productResources'
     )]
     #[ORM\JoinColumn(name: 'product_id', referencedColumnName: 'id')]
     private Product $product;
@@ -57,5 +57,15 @@ class ProductResource extends AbstractEntityIdentity
     public function setLocation(string $location): void
     {
         $this->location = $location;
+    }
+
+    public function getProduct(): Product
+    {
+        return $this->product;
+    }
+
+    public function setProduct(Product $product): void
+    {
+        $this->product = $product;
     }
 }

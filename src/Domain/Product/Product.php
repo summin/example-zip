@@ -7,12 +7,11 @@ use ExampleCompany\Service\DataHub\App\Domain\AbstractEntity;
 use ExampleCompany\Service\DataHub\App\Domain\IAggregate;
 use ExampleCompany\Service\DataHub\App\Domain\ICommand;
 use ExampleCompany\Service\DataHub\App\Domain\Product\ProductInfo\ProductInfo;
-use ExampleCompany\Service\DataHub\App\Domain\Product\ProductInfo\ProductInfoUpdateCommand;
 use ExampleCompany\Service\DataHub\App\Domain\Product\ProductIdentifier\ProductIdentifier;
 use ExampleCompany\Service\DataHub\App\Domain\Product\ProductResource\ProductResource;
+use ExampleCompany\Service\DataHub\App\Domain\Product\ProductCreateCommand;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use ExampleCompany\Service\DataHub\App\Domain\Product\ProductResource\ProductResourceUpdateCommand;
 
 #[ORM\Entity]
 class Product extends AbstractEntity implements IAggregate
@@ -54,7 +53,10 @@ class Product extends AbstractEntity implements IAggregate
 
     public function addProductInfo(ProductInfo $productInfo): void
     {
-        $this->productInfos->add($productInfo);
+        if (!$this->productInfos->contains($productInfo)) {
+            $this->productInfos->add($productInfo);
+            $productInfo->setProduct($this);
+        }
     }
 
     /**
@@ -68,7 +70,10 @@ class Product extends AbstractEntity implements IAggregate
 
     public function addProductIdentifier(ProductIdentifier $productIdentifier): void
     {
-        $this->productIdentifiers->add($productIdentifier);
+        if (!$this->productIdentifiers->contains($productIdentifier)) {
+            $this->productIdentifiers->add($productIdentifier);
+            $productIdentifier->setProduct($this);
+        }
     }
 
     /**
@@ -81,7 +86,10 @@ class Product extends AbstractEntity implements IAggregate
 
     public function addProductResource(ProductResource $productResource): void
     {
-        $this->productResources->add($productResource);
+        if (!$this->productResources->contains($productResource)) {
+            $this->productResources->add($productResource);
+            $productResource->setProduct($this);
+        }
     }
 
     function handle(ICommand $command): void

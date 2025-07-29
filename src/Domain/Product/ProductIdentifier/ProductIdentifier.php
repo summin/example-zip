@@ -12,7 +12,7 @@ class ProductIdentifier extends AbstractEntityIdentity
 {
     #[ORM\ManyToOne(
         targetEntity: Product::class,
-        inversedBy: 'product_identifier'
+        inversedBy: 'productIdentifiers'
     )]
     #[ORM\JoinColumn(name: 'product_id', referencedColumnName: 'id')]
     private ?Product $product = null;
@@ -41,5 +41,15 @@ class ProductIdentifier extends AbstractEntityIdentity
     public function setValue(string $value): void
     {
         $this->value = $value;
+    }
+
+    public function getProduct(): ?Product
+    {
+        return $this->product;
+    }
+
+    public function setProduct(?Product $product): void
+    {
+        $this->product = $product;
     }
 }
