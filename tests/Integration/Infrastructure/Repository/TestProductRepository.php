@@ -49,10 +49,8 @@ class TestProductRepository extends TestCase
 
     public function testFindProductByAnyIdentifierValue(): void
     {
-        // Create a product with identifiers
         $product = $this->createProductWithIdentifiers();
 
-        // Find by any identifier value
         $foundProduct = $this->productRepository->findByAnyIdentifierValue('1234567890123');
         $this->assertNotNull($foundProduct);
         $this->assertEquals($product->getId(), $foundProduct->getId());
@@ -64,10 +62,8 @@ class TestProductRepository extends TestCase
 
     public function testFindProductByProductIdentifierEntity(): void
     {
-        // Create a product with identifiers
         $product = $this->createProductWithIdentifiers();
 
-        // Get the first identifier
         $identifier = $product->getProductIdentifiers()->first();
 
         // Find by identifier entity
@@ -78,14 +74,12 @@ class TestProductRepository extends TestCase
 
     public function testFindAllWithIdentifiers(): void
     {
-        // Create multiple products
         $product1 = $this->createProductWithIdentifiers();
         $product2 = $this->createProductWithIdentifiers();
 
         $products = $this->productRepository->findAllWithIdentifiers();
         $this->assertCount(2, $products);
 
-        // Verify each product has identifiers loaded
         foreach ($products as $product) {
             $this->assertGreaterThan(0, $product->getProductIdentifiers()->count());
         }
@@ -95,14 +89,12 @@ class TestProductRepository extends TestCase
     {
         $product = new Product();
 
-        // Create and add product info
         $productInfo = new ProductInfo();
         $productInfo->setTitle('Test Product');
         $productInfo->setDescription('Test Description');
         $productInfo->setLanguage(Language::EN);
         $product->addProductInfo($productInfo);
 
-        // Create and add product identifiers
         $identifier1 = new ProductIdentifier();
         $identifier1->setType(ProductIdentifierType::EAN);
         $identifier1->setValue('1234567890123');
@@ -113,14 +105,12 @@ class TestProductRepository extends TestCase
         $identifier2->setValue('9876543210987');
         $product->addProductIdentifier($identifier2);
 
-        // Create and add product resources
         $resource = new ProductResource();
         $resource->setType(ProductResourceType::IMAGE);
         $resource->setLocationType(ProductResourceLocationType::URL);
         $resource->setLocation('https://example.com/image.jpg');
         $product->addProductResource($resource);
 
-        // Persist the product
         $this->productRepository->persist($product);
         $this->productRepository->flush();
 
