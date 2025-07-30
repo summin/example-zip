@@ -2,10 +2,15 @@
 
 echo "Starting CSV upload and processing workflow..."
 
+cp .env.example .env
+
 echo "Building Docker containers..."
+docker compose build --no-cache
+
+docker compose up -d
 
 echo "Running database migrations..."
-docker compose run app php bin/console doctrine:migrations:migrate --no-interaction
+docker compose exec app php bin/console doctrine:migrations:migrate --no-interaction
 
 echo "Uploading and processing CSV file..."
 docker compose exec app php bin/console app:upload-csv-file task_examplecompany_csv_file/feed.csv "Test Product Import with Persistence"
@@ -32,5 +37,7 @@ docker compose exec app php bin/console doctrine:query:sql "SELECT * FROM produc
 echo "Products Identifiers in database:"
 docker compose exec app php bin/console doctrine:query:sql "SELECT * FROM product_identifier"
 
-echo ""
+echo "Products Inventory in database:"
+docker compose exec app php bin/console doctrine:query:sql "SELECT * FROM product_inventory"
+
 echo "Workflow completed!"

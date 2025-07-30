@@ -34,9 +34,19 @@ class ProductInventory extends AbstractEntityIdentity implements IAggregate
         return $this->price;
     }
 
+    public function setPrice(float $price): void
+    {
+        $this->price = $price;
+    }
+
     public function getQuantity(): int
     {
         return $this->quantity;
+    }
+
+    public function setQuantity(int $quantity): void
+    {
+        $this->quantity = $quantity;
     }
 
     public function handle(

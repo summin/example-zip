@@ -22,6 +22,8 @@ class TestCsvUploadSystem extends TestCase
         $this->fileUploadService = new FileUploadService(new \ExampleCompany\Service\DataHub\App\Infrastructure\Repository\FileRepository($this->entityManager));
         $this->taskProcessingService = new TaskProcessingService(
             new \ExampleCompany\Service\DataHub\App\Infrastructure\Repository\TaskRepository($this->entityManager),
+            new \ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductRepository($this->entityManager),
+            new \ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductInventoryRepository($this->entityManager),
             new \ExampleCompany\Service\DataHub\App\Application\Parser\CsvProductParser()
         );
     }

@@ -7,44 +7,18 @@ services:
       context: .
       dockerfile: .container/Dockerfile
       target: base
+    env_file:
+      - .env.dev
     restart: unless-stopped
     working_dir: /var/www/html
     volumes:
       - ./:/var/www/html
-      - app-data-var:/var/www/html/var
+      - application-data-var:/var/www/html/var
     networks:
       - data-hub-network
     depends_on:
       db:
         condition: service_healthy
-
-  scheduler:
-    build:
-      context: .
-      dockerfile: .container/Dockerfile
-      target: scheduler
-    restart: unless-stopped
-    working_dir: /var/www/html
-    volumes:
-      - ./:/var/www/html
-      - ./.container/supervisor.conf:/etc/supervisor/conf.d/data-hub-scheduler.conf
-      - scheduler-data-var:/var/www/html/var
-    networks:
-      - data-hub-network
-    depends_on:
-      - db
-
-  nginx:
-    image: nginx:alpine
-    restart: unless-stopped
-    ports:
-      - "8080:80"
-    volumes:
-      - ./.container/nginx/conf.d:/etc/nginx/conf.d
-    networks:
-      - data-hub-network
-    depends_on:
-      - app
 
   db:
     image: mysql:8.0
@@ -62,7 +36,7 @@ services:
         MYSQL_PASSWORD: ${DB_PASSWORD}
         MYSQL_USER: ${DB_USERNAME}
     volumes:
-      - sql-data:/var/lib/mysql
+      - database-data:/var/lib/mysql
     ports:
       - "3306:3306"
     networks:
@@ -73,9 +47,8 @@ networks:
     driver: bridge
 
 volumes:
-  sql-data:
+  database-data:
     driver: local
-  app-data-var:
+  application-data-var:
     driver: local
-  scheduler-data-var:
-    driver: local
+

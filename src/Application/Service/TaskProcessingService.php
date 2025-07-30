@@ -9,7 +9,9 @@ use ExampleCompany\Service\DataHub\App\Domain\Task\Message\TaskMessage;
 use ExampleCompany\Service\DataHub\App\Domain\Task\Message\TaskMessageType;
 use ExampleCompany\Service\DataHub\App\Infrastructure\Repository\TaskRepository;
 use ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductRepository;
+use ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductInventoryRepository;
 use ExampleCompany\Service\DataHub\App\Application\Parser\CsvProductParser;
+use ExampleCompany\Service\DataHub\App\Domain\ProductInventory\ProductInventory;
 use League\Csv\Exception;
 use League\Csv\SyntaxError;
 use League\Csv\UnavailableStream;
@@ -19,6 +21,7 @@ class TaskProcessingService
     public function __construct(
         private TaskRepository $taskRepository,
         private ProductRepository $productRepository,
+        private ProductInventoryRepository $productInventoryRepository,
         private CsvProductParser $csvProductParser
     ) {
     }
@@ -63,7 +66,9 @@ class TaskProcessingService
             TaskMessageType::INFO
         );
 
-        $products = $this->csvProductParser->parseFile($file->getPath());
+        $parsedData = $this->csvProductParser->parseFile($file->getPath());
+        $products = $parsedData['products'];
+        $inventories = $parsedData['inventories'];
 
         $this->addTaskMessage(
             $task,
@@ -71,13 +76,23 @@ class TaskProcessingService
             TaskMessageType::INFO
         );
 
-        // Save products to the database
+        // Save products to the database first
         foreach ($products as $product) {
             $this->productRepository->persist($product, false);
         }
         $this->productRepository->flush();
 
-        $this->addTaskMessage($task, 'Products processed successfully', TaskMessageType::INFO);
+        // Then save inventories with product IDs
+        foreach ($inventories as $inventoryData) {
+            $inventory = new ProductInventory();
+            $inventory->setProductId($inventoryData['product']->getId());
+            $inventory->setPrice($inventoryData['price']);
+            $inventory->setQuantity($inventoryData['quantity']);
+            $this->productInventoryRepository->persist($inventory, false);
+        }
+        $this->productInventoryRepository->flush();
+
+        $this->addTaskMessage($task, 'Products and inventories processed successfully', TaskMessageType::INFO);
     }
 
     private function addTaskMessage(Task $task, string $message, TaskMessageType $type): void

@@ -29,14 +29,27 @@ class CsvProductParser
         $csv->setHeaderOffset(0);
 
         $products = [];
+        $inventories = [];
         $records = Statement::create()->process($csv);
 
         foreach ($records as $record) {
             $product = $this->createProductFromRecord($record);
             $products[] = $product;
+            
+            // Create inventory data separately
+            if (!empty($record['price'] ?? '') || !empty($record['stock'] ?? '')) {
+                $inventories[] = [
+                    'product' => $product,
+                    'price' => (float)($record['price'] ?? 0),
+                    'quantity' => (int)($record['stock'] ?? 0)
+                ];
+            }
         }
 
-        return $products;
+        return [
+            'products' => $products,
+            'inventories' => $inventories
+        ];
     }
 
     private function createProductFromRecord(array $record): Product

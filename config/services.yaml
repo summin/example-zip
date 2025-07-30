@@ -31,6 +31,7 @@ services:
         arguments:
             $taskRepository: '@ExampleCompany\Service\DataHub\App\Infrastructure\Repository\TaskRepository'
             $productRepository: '@ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductRepository'
+            $productInventoryRepository: '@ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductInventoryRepository'
             $csvProductParser: '@ExampleCompany\Service\DataHub\App\Application\Parser\CsvProductParser'
 
     ExampleCompany\Service\DataHub\App\Infrastructure\Repository\FileRepository:
@@ -42,5 +43,9 @@ services:
             $em: '@doctrine.orm.entity_manager'
 
     ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductRepository:
+        arguments:
+            $em: '@doctrine.orm.entity_manager'
+
+    ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductInventoryRepository:
         arguments:
             $em: '@doctrine.orm.entity_manager'
