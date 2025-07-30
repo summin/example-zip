@@ -62,7 +62,7 @@ services:
         MYSQL_PASSWORD: ${DB_PASSWORD}
         MYSQL_USER: ${DB_USERNAME}
     volumes:
-      - mysql1-data:/var/lib/mysql
+      - sql-data:/var/lib/mysql
     ports:
       - "3306:3306"
     networks:
@@ -73,9 +73,9 @@ networks:
     driver: bridge
 
 volumes:
-  mysql1-data:
+  sql-data:
     driver: local
   app-data-var:
-      driver: local
+    driver: local
   scheduler-data-var:
-      driver: local
+    driver: local

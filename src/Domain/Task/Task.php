@@ -20,7 +20,7 @@ class Task extends AbstractEntity implements IAggregate
 
     #[ORM\Column(
         type: "string",
-        columnDefinition: "ENUM('error', 'info', 'warning')"
+        columnDefinition: "ENUM('in_progress', 'incomplete', 'completed')"
     )]
     private string $status;
 
@@ -43,7 +43,10 @@ class Task extends AbstractEntity implements IAggregate
 
     public function addTaskMessage(TaskMessage $taskMessage): void
     {
-        $this->taskMessages->add($taskMessage);
+        if (!$this->taskMessages->contains($taskMessage)) {
+            $this->taskMessages->add($taskMessage);
+            $taskMessage->setTask($this);
+        }
     }
 
     /**

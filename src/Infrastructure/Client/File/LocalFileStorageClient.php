@@ -18,7 +18,7 @@ class LocalFileStorageClient implements IFileStorageClient
         $file->setStorageType(FileStorageType::FILE_SYSTEM);
         $file->setName($resource->getFilename());
         $file->setPath($resource->getPath());
-        $this->repository->save($file);
+        $this->repository->persist($file);
     }
 
     public function download(File $file): SplFileObject

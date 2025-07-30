@@ -17,7 +17,7 @@ class TaskMessage extends AbstractEntity
     #[ORM\Column(type: "string", columnDefinition: "ENUM('error', 'info', 'warning')")]
     private string $type;
 
-    #[ORM\ManyToOne(targetEntity: Task::class, inversedBy: 'task_message')]
+    #[ORM\ManyToOne(targetEntity: Task::class, inversedBy: 'taskMessages')]
     #[ORM\JoinColumn(name: 'task_id', referencedColumnName: 'id')]
     private Task $task;
 
@@ -39,5 +39,15 @@ class TaskMessage extends AbstractEntity
     public function setType(TaskMessageType $type): void
     {
         $this->type = $type->value;
+    }
+
+    public function getTask(): Task
+    {
+        return $this->task;
+    }
+
+    public function setTask(Task $task): void
+    {
+        $this->task = $task;
     }
 }
