@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+
+  app:
+    build:
+      context: .
+      dockerfile: .container/Dockerfile
+      target: base
+    env_file:
+      - .env.dev
+    restart: unless-stopped
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    networks:
+      - data-network
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    env_file:
+        - .env
+    healthcheck:
+        test: mysql -u "$$DB_USERNAME" -p"$$DB_PASSWORD" -D "$$DB_DATABASE" -e "SHOW TABLES;"
+        interval: 2s
+        timeout: 4s
+        retries: 10
+    environment:
+        MYSQL_DATABASE: ${DB_DATABASE}
+        MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+        MYSQL_PASSWORD: ${DB_PASSWORD}
+        MYSQL_USER: ${DB_USERNAME}
+    volumes:
+      - db-data1:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - data-network
+
+networks:
+  data-network:
+    driver: bridge
+
+volumes:
+  db-data1:
+    driver: local
+

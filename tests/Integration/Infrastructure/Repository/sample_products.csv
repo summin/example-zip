@@ -1,0 +1,4 @@
+title,description,language,ean,gtin,picture,price,stock
+"Test Product 1","This is a test product description",en,1234567890123,9876543210987,"https://example.com/image1.jpg",29.99,100
+"Test Product 2","Another test product",en,1234567890124,9876543210988,"https://example.com/image2.jpg",49.99,50
+"Produit Test 3","Description en français",fr,1234567890125,9876543210989,"https://example.com/image3.jpg",19.99,200 
