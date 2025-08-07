@@ -17,6 +17,22 @@ This solution implements a robust CSV file processing system using **Domain-Driv
 - generally running ./run_task will do everything, including loading the feed.csv file
 - tests can be run voluntary. it is not scripted, but they have to pass. I must admit that I would add more tests
 
+### Docker Services
+The application runs with the following Docker services:
+- **nginx**: Web server (port 8080)
+- **app**: PHP-FPM application server
+- **db**: MySQL database (port 3306)
+
+To start all services:
+```bash
+docker compose up -d
+```
+
+To check service health:
+```bash
+./.container/health-check.sh
+```
+
 ### What is Implemented
 
 #### 1. **Domain Layer (Core Business Logic)**
@@ -99,14 +115,37 @@ This solution implements a robust CSV file processing system using **Domain-Driv
 
 ### base commands
 
-```
+```bash
+# Build and start all services
 docker compose build
+docker compose up -d
+
+# Database operations
 docker compose run app php bin/console doctrine:migrations:diff
 docker compose run app php bin/console doctrine:migrations:migrate --no-interaction
-docker compose exec app php bin/console app:upload-csv-file task_examplecompany_csv_file/feed.csv "Test Product Import with Persistence"
 
+# Application commands
+docker compose exec app php bin/console app:upload-csv-file task_examplecompany_csv_file/feed.csv "Test Product Import with Persistence"
 docker compose exec app php bin/console app:upload-csv-file tests/Integration/Infrastructure/Repository/sample_products.csv "Test Product Import"
 docker compose exec app php bin/console list 
 docker compose exec app php bin/console app:upload-csv-file --help
+
+# Health checks
+./.container/health-check.sh
+
+# View logs
+docker compose logs nginx
+docker compose logs app
 ```
+
+### API Endpoints
+
+The application now includes a REST API for accessing Product data:
+
+- **GET** `/api/products/{id}` - Get product by ID
+- **GET** `/api/products/identifier/{type}/{value}` - Get product by identifier
+- **GET** `/api/products/search?identifier={value}&type={type}` - Search products
+- **GET** `/api/products/list` - List all products
+
+For detailed API documentation, see [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
 

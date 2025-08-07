@@ -1,6 +1,6 @@
 <?php
 
-namespace ExampleCompany\Service\DataHub\App\Application\Service;
+namespace ExampleCompany\Service\DataHub\App\Application\Service\FileUpload;
 
 use ExampleCompany\Service\DataHub\App\Domain\File\File;
 use ExampleCompany\Service\DataHub\App\Domain\File\FileDataType;
@@ -35,17 +35,17 @@ class FileUploadService
     private function copyToLocalStorage(string $sourcePath, string $fileName): string
     {
         $uploadDir = dirname(__DIR__, 3) . '/var/uploads';
-        
+
         if (!is_dir($uploadDir)) {
             mkdir($uploadDir, 0755, true);
         }
 
         $destinationPath = $uploadDir . '/' . uniqid() . '_' . $fileName;
-        
+
         if (!copy($sourcePath, $destinationPath)) {
             throw new \RuntimeException("Failed to copy file to local storage");
         }
 
         return $destinationPath;
     }
-} 
+}

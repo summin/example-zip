@@ -2,13 +2,13 @@
 
 namespace ExampleCompany\Service\DataHub\App\Application\Command;
 
+use ExampleCompany\Service\DataHub\App\Application\Service\FileUpload\FileUploadService;
+use ExampleCompany\Service\DataHub\App\Application\Service\FileUpload\FileUploadTaskProcessingService;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
-use ExampleCompany\Service\DataHub\App\Application\Service\FileUploadService;
-use ExampleCompany\Service\DataHub\App\Application\Service\FileUploadTaskProcessingService;
 
 class UploadCsvFileCommand extends Command
 {

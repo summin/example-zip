@@ -1,6 +1,6 @@
 <?php
 
-namespace ExampleCompany\Service\DataHub\App\Application\Service;
+namespace ExampleCompany\Service\DataHub\App\Application\Service\FileUpload;
 
 readonly class FileUploadTaskResult
 {

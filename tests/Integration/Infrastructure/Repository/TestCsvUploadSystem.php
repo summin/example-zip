@@ -3,8 +3,9 @@
 namespace ExampleCompany\Service\DataHub\App\Tests\Integration\Infrastructure\Repository;
 
 use ExampleCompany\Service\DataHub\App\Application\Command\UploadCsvFileCommand;
-use ExampleCompany\Service\DataHub\App\Application\Service\FileUploadService;
-use ExampleCompany\Service\DataHub\App\Application\Service\FileUploadTaskProcessingService;
+
+use ExampleCompany\Service\DataHub\App\Application\Service\FileUpload\FileUploadService;
+use ExampleCompany\Service\DataHub\App\Application\Service\FileUpload\FileUploadTaskProcessingService;
 use ExampleCompany\Service\DataHub\App\Domain\File\File;
 use ExampleCompany\Service\DataHub\App\Domain\Task\Task;
 use ExampleCompany\Service\DataHub\App\Tests\TestCase;

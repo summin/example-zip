@@ -1,6 +1,6 @@
 <?php
 
-namespace ExampleCompany\Service\DataHub\App\Application\Service;
+namespace ExampleCompany\Service\DataHub\App\Application\Service\FileUpload;
 
 use ExampleCompany\Service\DataHub\App\Domain\File\File;
 use ExampleCompany\Service\DataHub\App\Domain\Task\Task;

@@ -11,23 +11,20 @@ services:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
 
-    # makes classes in src/ available to be used as services
-    # this creates a service per class whose id is the fully-qualified class name
     ExampleCompany\Service\DataHub\App\:
         resource: '../src/'
         exclude:
             - '../src/Domain/**'
             - '../src/Kernel.php'
 
-    # Commands
     ExampleCompany\Service\DataHub\App\Application\Command\UploadCsvFileCommand:
         tags: ['console.command']
 
-    ExampleCompany\Service\DataHub\App\Application\Service\FileUploadService:
+    ExampleCompany\Service\DataHub\App\Application\Service\FileUpload\FileUploadService:
         arguments:
             $fileRepository: '@ExampleCompany\Service\DataHub\App\Infrastructure\Repository\FileRepository'
 
-    ExampleCompany\Service\DataHub\App\Application\Service\TaskProcessingService:
+    ExampleCompany\Service\DataHub\App\Application\Service\FileUpload\FileUploadTaskProcessingService:
         arguments:
             $taskRepository: '@ExampleCompany\Service\DataHub\App\Infrastructure\Repository\TaskRepository'
             $productRepository: '@ExampleCompany\Service\DataHub\App\Infrastructure\Repository\ProductRepository'
