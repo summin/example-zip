@@ -9,6 +9,9 @@ docker compose build --no-cache
 
 docker compose up -d
 
+echo "Running composer update"
+docker compose exec app composer install
+
 echo "Running database migrations..."
 docker compose exec app php bin/console doctrine:migrations:migrate --no-interaction
 

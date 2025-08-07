@@ -8,7 +8,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
 use ExampleCompany\Service\DataHub\App\Application\Service\FileUploadService;
-use ExampleCompany\Service\DataHub\App\Application\Service\TaskProcessingService;
+use ExampleCompany\Service\DataHub\App\Application\Service\FileUploadTaskProcessingService;
 
 class UploadCsvFileCommand extends Command
 {
@@ -27,7 +27,7 @@ class UploadCsvFileCommand extends Command
 
     public function __construct(
         private FileUploadService $fileUploadService,
-        private TaskProcessingService $taskProcessingService
+        private FileUploadTaskProcessingService $taskProcessingService
     ) {
         parent::__construct();
     }

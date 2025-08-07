@@ -92,8 +92,6 @@ class Product extends AbstractEntity implements IAggregate
         }
     }
 
-
-
     function handle(ICommand $command): void
     {
         if ($command::class === ProductCreateCommand::class) {

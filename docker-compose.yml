@@ -13,9 +13,8 @@ services:
     working_dir: /var/www/html
     volumes:
       - ./:/var/www/html
-      - application-data-var:/var/www/html/var
     networks:
-      - data-hub-network
+      - data-network
     depends_on:
       db:
         condition: service_healthy
@@ -36,19 +35,17 @@ services:
         MYSQL_PASSWORD: ${DB_PASSWORD}
         MYSQL_USER: ${DB_USERNAME}
     volumes:
-      - database-data:/var/lib/mysql
+      - db-data1:/var/lib/mysql
     ports:
       - "3306:3306"
     networks:
-      - data-hub-network
+      - data-network
 
 networks:
-  data-hub-network:
+  data-network:
     driver: bridge
 
 volumes:
-  database-data:
-    driver: local
-  application-data-var:
+  db-data1:
     driver: local
 

@@ -16,7 +16,7 @@ use League\Csv\Exception;
 use League\Csv\SyntaxError;
 use League\Csv\UnavailableStream;
 
-class TaskProcessingService
+class FileUploadTaskProcessingService
 {
     public function __construct(
         private TaskRepository $taskRepository,
